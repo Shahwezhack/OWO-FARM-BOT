@@ -3,9 +3,11 @@ const { Client } = require('discord.js-selfbot-v13');
 const app = express();
 const port = process.env.PORT || 7860;
 
-const client = new Client({ checkUpdate: false });
+const client = new Client({ 
+    checkUpdate: false,
+    patchVoice: false // Hugging Face par voice ki zaroorat nahi
+});
 
-// Bot Login Logic (Hamesha on rehne ke liye)
 const token = process.env.TOKEN;
 const channelId = process.env.CHANNEL_ID;
 
@@ -19,18 +21,21 @@ client.on('ready', () => {
             channel.send('owo h');
             setTimeout(() => {
                 channel.send('owo w');
-            }, Math.floor(Math.random() * 5000) + 10000); // 10-15s delay
+            }, 15000); 
         }
-    }, Math.floor(Math.random() * 5000) + 20000); // 20-25s loop
+    }, 25000); 
 });
 
+// Login error handling
 if (token) {
-    client.login(token).catch(err => console.error("❌ Login Failed"));
+    client.login(token).catch(err => {
+        console.error("❌ Login Failed Error Details:");
+        console.error(err.message); // Isse asli wajah pata chalegi
+    });
 }
 
-// Web Interface (Sirf status dekhne ke liye)
 app.get('/', (req, res) => {
-    res.send(`<h1>Shahwez Elite Hub is Running</h1><p>Status: ${client.user ? 'Online as ' + client.user.tag : 'Offline'}</p>`);
+    res.send(`<h1>Shahwez Elite Hub</h1><p>Status: ${client.user ? 'Online as ' + client.user.tag : 'Offline'}</p>`);
 });
 
-app.listen(port, () => console.log(`Server running on port ${port}`));
+app.listen(port, () => console.log(`Server on ${port}`));
